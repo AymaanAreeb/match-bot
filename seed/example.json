@@ -1,0 +1,88 @@
+{
+  "_readme": [
+    "Example seed file. Every record MUST carry a `source` documenting where it",
+    "came from and that you are entitled to use it -- the loader rejects the file",
+    "otherwise. There is deliberately no scraper: post-hiQ the CFAA is a weaker",
+    "barrier to scraping public pages than it once was, but that case turned on",
+    "breach of contract, so a site's terms of use can create liability where the",
+    "CFAA does not reach. 'Publicly visible' is not 'cleared to use'.",
+    "",
+    "Validate before writing anything:",
+    "  python -m whmatch.seed --listings seed/example.json --guild <id> --dry-run",
+    "Then load:",
+    "  python -m whmatch.seed --listings seed/example.json --guild <id>",
+    "",
+    "Seeding runs through the real ingest path, so seeded listings match against",
+    "each other and against live ones immediately. Seed the scarce side first."
+  ],
+
+  "listings": [
+    {
+      "side": "have",
+      "category": "collectibles-graded",
+      "item": "Charizard VMAX Alt Art",
+      "price": 240.0,
+      "quantity": 1,
+      "notes": "Sleeved and toploaded since pull.",
+      "attributes": {
+        "condition": "Near mint",
+        "grader": "Raw / ungraded",
+        "language": "English",
+        "set_name": "Champion's Path",
+        "first_edition": false,
+        "ships_from": "United Kingdom"
+      },
+      "expiry_hours": 720,
+      "user_id": 100000000000000001,
+      "source": "Posted by this member in #trades on 2026-01-14; re-listing with their written permission."
+    },
+    {
+      "side": "want",
+      "category": "collectibles-graded",
+      "item": "Umbreon VMAX Alt Art",
+      "price": 500.0,
+      "quantity": 1,
+      "attributes": {
+        "condition": "Near mint",
+        "grader": "PSA",
+        "grade": 9,
+        "language": "English"
+      },
+      "user_id": 100000000000000002,
+      "source": "Standing want-to-buy the member asked us to carry over from the old spreadsheet."
+    },
+    {
+      "side": "have",
+      "category": "gaming-items",
+      "item": "Dragon Scimitar",
+      "price": 60000,
+      "quantity": 3,
+      "attributes": {
+        "game": "RuneScape",
+        "platform": "PC",
+        "server_region": "Europe",
+        "rarity": "Rare",
+        "tradeable": true
+      },
+      "user_id": 100000000000000003,
+      "source": "Operator's own stock, listed by the operator."
+    },
+    {
+      "side": "want",
+      "category": "freelance-gigs",
+      "item": "Logo designer for a small board-game publisher",
+      "price": 600.0,
+      "attributes": {
+        "skills": "branding, logo design, illustration",
+        "engagement": "One-off project",
+        "rate_basis": "Per project",
+        "experience_level": "Intermediate",
+        "turnaround_days": 21,
+        "timezone_band": "Europe / Africa",
+        "languages": "english"
+      },
+      "user_id": 100000000000000004,
+      "source": "Brief supplied directly by the client for seeding, with permission."
+    }
+  ]
+}

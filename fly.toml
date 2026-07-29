@@ -1,0 +1,42 @@
+# Fly.io deployment config.
+#
+# `app` must be globally unique across all of Fly — "whmatch-bot" is very
+# likely taken. Change it before your first deploy, or let `fly launch`
+# generate one interactively instead of using this file directly.
+app = "whmatch-bot-CHANGE-ME"
+primary_region = "iad"  # US East (Virginia). Pick whatever's closest to you --
+                         # see https://fly.io/docs/reference/regions/ for the list.
+
+[build]
+# Empty on purpose: Fly auto-detects the Dockerfile already in this repo.
+
+[env]
+  WHMATCH_ENVIRONMENT = "production"
+  WHMATCH_LOG_JSON = "true"
+  WHMATCH_METRICS_ENABLED = "true"
+  WHMATCH_METRICS_HOST = "0.0.0.0"
+  WHMATCH_METRICS_PORT = "9090"
+
+# Runs `alembic upgrade head` in a one-off machine before each new version
+# goes live -- so every `fly deploy` applies pending migrations automatically,
+# the same as the `migrate` step in docker-compose.yml.
+[deploy]
+  release_command = "alembic upgrade head"
+
+[[vm]]
+  size = "shared-cpu-1x"
+  memory = "256mb"
+
+# Deliberately no [http_service] block: this app makes an outbound connection
+# to Discord's gateway rather than accepting inbound traffic, and Fly's
+# auto-stop-when-idle behavior (the default for http_service) would kill a bot
+# that's supposed to stay connected all the time. The line below is a
+# machine-level health check only -- it does not expose /metrics publicly.
+[checks]
+  [checks.alive]
+    port = 9090
+    type = "http"
+    path = "/healthz"
+    interval = "15s"
+    timeout = "5s"
+    grace_period = "15s"

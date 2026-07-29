@@ -1,0 +1,157 @@
+{
+  "category": "gaming-items",
+  "display_name": "Gaming Items",
+  "version": 1,
+  "description": "In-game items and cosmetics traded inside a game's own economy. Item-for-item only.",
+
+  "abbreviations": {
+    "wtb": "want to buy",
+    "wts": "want to sell",
+    "wtt": "want to trade",
+    "lf": "looking for",
+    "ea": "each",
+    "og": "original",
+    "ltd": "limited",
+    "dupe": "duplicate",
+    "unt": "untradeable",
+    "xbx": "xbox",
+    "ps": "playstation",
+    "nsw": "nintendo switch",
+    "na": "north america",
+    "eu": "europe",
+    "oce": "oceania",
+    "lvl": "level",
+    "qty": "quantity",
+    "mats": "materials",
+    "cos": "cosmetic",
+    "skin": "skin"
+  },
+  "stopwords": ["the", "a", "an", "of", "for", "with", "and"],
+
+  "name": {
+    "weight": 5.5,
+    "m_probability": 0.99,
+    "blocking_threshold": 0.3,
+    "trigram_weight": 0.45,
+    "token_weight": 0.4,
+    "jaro_winkler_weight": 0.15,
+    "token_inner_floor": 0.75,
+    "disagreement_below": 0.4,
+    "gate_below": 0.45
+  },
+
+  "price": {
+    "enabled": true,
+    "weight": 1.5,
+    "m_probability": 0.9,
+    "required": false,
+    "gate": true,
+    "tolerance_pct": 0.2,
+    "absolute_tolerance": 0.0,
+    "currency_label": "in-game currency",
+    "have_label": "Asking price",
+    "want_label": "Max price"
+  },
+
+  "quantity": {
+    "enabled": true,
+    "weight": 0.3,
+    "m_probability": 0.9,
+    "gate": false,
+    "max_quantity": 9999
+  },
+
+  "attributes": [
+    {
+      "key": "game",
+      "label": "Game",
+      "description": "Which game this item belongs to",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.5,
+      "required": true,
+      "gate": true,
+      "max_length": 60
+    },
+    {
+      "key": "platform",
+      "label": "Platform",
+      "description": "Platform the item can actually change hands on",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.75,
+      "required": false,
+      "gate": false,
+      "choices": [
+        "PC",
+        "PlayStation",
+        "Xbox",
+        "Nintendo Switch",
+        "Mobile",
+        "Cross-platform"
+      ]
+    },
+    {
+      "key": "server_region",
+      "label": "Region",
+      "description": "Server region -- trades usually cannot cross this",
+      "type": "string",
+      "mode": "exact",
+      "weight": 2.0,
+      "m_probability": 0.98,
+      "gate": false,
+      "choices": ["North America", "Europe", "Asia", "Oceania", "South America", "Any"]
+    },
+    {
+      "key": "rarity",
+      "label": "Rarity",
+      "description": "Minimum rarity acceptable (want side states a floor)",
+      "type": "string",
+      "mode": "ordinal",
+      "comparison": "want_at_least",
+      "tolerance": 1.0,
+      "weight": 0.75,
+      "choices": ["Common", "Uncommon", "Rare", "Epic", "Legendary", "Mythic"]
+    },
+    {
+      "key": "tradeable",
+      "label": "Tradeable now",
+      "description": "Item is out of any trade lock or cooldown",
+      "type": "boolean",
+      "mode": "exact",
+      "weight": 0.4,
+      "prompt_on_command": false
+    }
+  ],
+
+  "thresholds": {
+    "auto_notify": 0.9,
+    "possible_match": 0.6,
+    "prior_match_probability": 0.15
+  },
+
+  "validation": {
+    "name_min_length": 2,
+    "name_max_length": 100,
+    "max_price": 1000000000.0,
+    "max_quantity": 9999,
+    "notes_max_length": 280,
+    "prohibited_terms": [
+      "account for sale",
+      "selling account",
+      "buying account",
+      "password",
+      "login details",
+      "2fa code",
+      "gift card code",
+      "cvv",
+      "paypal f&f",
+      "boosting service"
+    ]
+  },
+
+  "safety": {
+    "discourage_real_money": true,
+    "scam_warning": "Trade at your own risk -- this bot only introduces people, it never holds items or funds. Never share your password, login link or 2FA code, and never hand an item over first to someone who promises to pay after. Selling in-game items for real money usually breaks the game's own terms of service and is out of scope for this bot."
+  }
+}

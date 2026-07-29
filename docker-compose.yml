@@ -1,0 +1,52 @@
+# Local development stack. `docker compose up -d db` is enough to run the
+# tests; `docker compose up --build` runs the bot as well.
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: whmatch
+      POSTGRES_PASSWORD: whmatch
+      POSTGRES_DB: whmatch
+      # Deterministic collation, so trigram and ordering behaviour matches CI.
+      POSTGRES_INITDB_ARGS: "--locale=C --encoding=UTF8"
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U whmatch -d whmatch"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  migrate:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg://whmatch:whmatch@db:5432/whmatch
+    entrypoint: ["sh", "-c", "alembic upgrade head && python -m whmatch.seed --packs"]
+    working_dir: /app
+    restart: "no"
+
+  bot:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      DISCORD_TOKEN: ${DISCORD_TOKEN:?set DISCORD_TOKEN in your environment or .env}
+      DATABASE_URL: postgresql+psycopg://whmatch:whmatch@db:5432/whmatch
+      WHMATCH_ENVIRONMENT: ${WHMATCH_ENVIRONMENT:-development}
+      WHMATCH_LOG_JSON: ${WHMATCH_LOG_JSON:-false}
+      WHMATCH_DEV_GUILD_ID: ${WHMATCH_DEV_GUILD_ID:-}
+    ports:
+      - "9090:9090"
+    restart: unless-stopped
+
+volumes:
+  pgdata:

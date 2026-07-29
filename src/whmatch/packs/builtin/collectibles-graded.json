@@ -1,0 +1,191 @@
+{
+  "category": "collectibles-graded",
+  "display_name": "Collectibles (graded)",
+  "version": 1,
+  "description": "Cards, comics and collectibles where condition and grading service drive the match.",
+
+  "abbreviations": {
+    "nm": "near mint",
+    "mt": "mint",
+    "gm": "gem mint",
+    "lp": "light play",
+    "mp": "moderate play",
+    "hp": "heavy play",
+    "dmg": "damaged",
+    "ex": "excellent",
+    "vg": "very good",
+    "1st": "first edition",
+    "1st ed": "first edition",
+    "unl": "unlimited",
+    "holo": "holofoil",
+    "rev holo": "reverse holofoil",
+    "rh": "reverse holofoil",
+    "fa": "full art",
+    "aa": "alternate art",
+    "sir": "special illustration rare",
+    "psa": "psa",
+    "bgs": "beckett",
+    "cgc": "cgc",
+    "sgc": "sgc",
+    "jp": "japanese",
+    "eng": "english",
+    "wotc": "wizards of the coast",
+    "oop": "out of print"
+  },
+  "stopwords": ["the", "a", "an", "of", "card", "copy"],
+
+  "name": {
+    "weight": 6.0,
+    "m_probability": 0.99,
+    "blocking_threshold": 0.32,
+    "trigram_weight": 0.45,
+    "token_weight": 0.4,
+    "jaro_winkler_weight": 0.15,
+    "token_inner_floor": 0.75,
+    "disagreement_below": 0.4,
+    "gate_below": 0.45
+  },
+
+  "price": {
+    "enabled": true,
+    "weight": 1.5,
+    "m_probability": 0.9,
+    "required": false,
+    "gate": true,
+    "tolerance_pct": 0.1,
+    "absolute_tolerance": 2.0,
+    "currency_label": "USD",
+    "have_label": "Asking price",
+    "want_label": "Max budget"
+  },
+
+  "quantity": {
+    "enabled": true,
+    "weight": 0.3,
+    "m_probability": 0.9,
+    "gate": false,
+    "max_quantity": 999
+  },
+
+  "attributes": [
+    {
+      "key": "set_name",
+      "label": "Set / release",
+      "description": "Set, expansion or print run",
+      "type": "string",
+      "mode": "fuzzy",
+      "weight": 2.0,
+      "m_probability": 0.92,
+      "fuzzy_disagreement_below": 0.4,
+      "max_length": 80
+    },
+    {
+      "key": "condition",
+      "label": "Condition",
+      "description": "Minimum condition acceptable (want side states a floor)",
+      "type": "string",
+      "mode": "ordinal",
+      "comparison": "want_at_least",
+      "tolerance": 1.0,
+      "weight": 1.4,
+      "required": true,
+      "choices": [
+        "Damaged",
+        "Heavy play",
+        "Moderate play",
+        "Light play",
+        "Excellent",
+        "Near mint",
+        "Mint",
+        "Gem mint"
+      ]
+    },
+    {
+      "key": "grader",
+      "label": "Grading service",
+      "description": "Who graded it, or Raw if ungraded",
+      "type": "string",
+      "mode": "exact",
+      "weight": 1.2,
+      "choices": ["Raw / ungraded", "PSA", "BGS / Beckett", "CGC", "SGC", "TAG", "Other"]
+    },
+    {
+      "key": "grade",
+      "label": "Numeric grade",
+      "description": "Slab grade 1-10 (want side states a floor)",
+      "type": "number",
+      "mode": "numeric",
+      "comparison": "want_at_least",
+      "tolerance": 0.5,
+      "weight": 1.0,
+      "min_value": 1.0,
+      "max_value": 10.0
+    },
+    {
+      "key": "language",
+      "label": "Language",
+      "description": "Printed language",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.5,
+      "choices": [
+        "English",
+        "Japanese",
+        "Korean",
+        "Chinese",
+        "German",
+        "French",
+        "Spanish",
+        "Italian",
+        "Portuguese",
+        "Other"
+      ]
+    },
+    {
+      "key": "first_edition",
+      "label": "First edition",
+      "description": "First-edition or first-print copy",
+      "type": "boolean",
+      "mode": "exact",
+      "weight": 0.4
+    },
+    {
+      "key": "ships_from",
+      "label": "Ships from",
+      "description": "Country the item ships from",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.4,
+      "max_length": 40
+    }
+  ],
+
+  "thresholds": {
+    "auto_notify": 0.9,
+    "possible_match": 0.6,
+    "prior_match_probability": 0.15
+  },
+
+  "validation": {
+    "name_min_length": 2,
+    "name_max_length": 120,
+    "max_price": 500000.0,
+    "max_quantity": 999,
+    "notes_max_length": 280,
+    "prohibited_terms": [
+      "account for sale",
+      "selling account",
+      "password",
+      "login details",
+      "gift card code",
+      "cvv",
+      "western union",
+      "crypto only"
+    ]
+  },
+
+  "safety": {
+    "discourage_real_money": false,
+    "scam_warning": "This bot introduces buyers and sellers -- it never holds funds, items or escrow. Use a payment method with buyer protection, ask for timestamped photos of the actual item, and treat pressure to pay by irreversible methods (friends-and-family, gift cards, crypto, wire) as a red flag."
+  }
+}

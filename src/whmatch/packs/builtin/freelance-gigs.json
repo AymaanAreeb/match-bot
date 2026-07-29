@@ -1,0 +1,182 @@
+{
+  "category": "freelance-gigs",
+  "display_name": "Freelance Gigs",
+  "version": 1,
+  "description": "Client briefs and freelancer availability, matched on skill overlap, budget and turnaround.",
+
+  "abbreviations": {
+    "fe": "frontend",
+    "be": "backend",
+    "fs": "full stack",
+    "ui": "user interface",
+    "ux": "user experience",
+    "js": "javascript",
+    "ts": "typescript",
+    "py": "python",
+    "ml": "machine learning",
+    "ai": "artificial intelligence",
+    "seo": "search engine optimisation",
+    "vfx": "visual effects",
+    "sfx": "sound effects",
+    "3d": "three dimensional",
+    "wp": "wordpress",
+    "cms": "content management system",
+    "mvp": "minimum viable product",
+    "poc": "proof of concept",
+    "asap": "as soon as possible",
+    "pt": "part time",
+    "ft": "full time",
+    "hr": "hour",
+    "hrly": "hourly",
+    "revs": "revisions"
+  },
+  "stopwords": ["a", "an", "the", "for", "need", "needed", "looking", "someone", "who", "can"],
+
+  "name": {
+    "weight": 4.0,
+    "m_probability": 0.98,
+    "blocking_threshold": 0.28,
+    "trigram_weight": 0.45,
+    "token_weight": 0.4,
+    "jaro_winkler_weight": 0.15,
+    "token_inner_floor": 0.75,
+    "disagreement_below": 0.35,
+    "gate_below": 0.3
+  },
+
+  "price": {
+    "enabled": true,
+    "weight": 1.5,
+    "m_probability": 0.9,
+    "required": false,
+    "gate": true,
+    "tolerance_pct": 0.25,
+    "absolute_tolerance": 10.0,
+    "currency_label": "USD",
+    "have_label": "Your rate",
+    "want_label": "Budget ceiling"
+  },
+
+  "quantity": {
+    "enabled": false,
+    "weight": 0.0,
+    "m_probability": 0.9,
+    "gate": false,
+    "max_quantity": 1
+  },
+
+  "attributes": [
+    {
+      "key": "skills",
+      "label": "Skills",
+      "description": "Comma-separated skills required (want) or offered (have)",
+      "type": "string_set",
+      "mode": "set_overlap",
+      "overlap": "want_coverage",
+      "max_items": 8,
+      "weight": 2.5,
+      "required": true,
+      "max_length": 200
+    },
+    {
+      "key": "engagement",
+      "label": "Engagement",
+      "description": "Shape of the work",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.6,
+      "choices": ["One-off project", "Ongoing / retainer", "Hourly", "Contest / bounty"]
+    },
+    {
+      "key": "rate_basis",
+      "label": "Rate basis",
+      "description": "What the price figure refers to",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.5,
+      "gate": false,
+      "choices": ["Per project", "Per hour", "Per day", "Per month", "Negotiable"]
+    },
+    {
+      "key": "experience_level",
+      "label": "Experience level",
+      "description": "Minimum experience acceptable (client side states a floor)",
+      "type": "string",
+      "mode": "ordinal",
+      "comparison": "want_at_least",
+      "tolerance": 1.0,
+      "weight": 0.6,
+      "choices": ["Beginner", "Intermediate", "Advanced", "Expert"]
+    },
+    {
+      "key": "turnaround_days",
+      "label": "Turnaround (days)",
+      "description": "Deadline in days -- the client states a ceiling",
+      "type": "integer",
+      "mode": "numeric",
+      "comparison": "want_at_most",
+      "tolerance": 3.0,
+      "tolerance_pct": 0.25,
+      "weight": 0.6,
+      "min_value": 1.0,
+      "max_value": 365.0
+    },
+    {
+      "key": "timezone_band",
+      "label": "Timezone band",
+      "description": "Overlap band for live collaboration",
+      "type": "string",
+      "mode": "exact",
+      "weight": 0.4,
+      "choices": [
+        "Americas",
+        "Europe / Africa",
+        "Asia / Pacific",
+        "Async only",
+        "Any"
+      ]
+    },
+    {
+      "key": "languages",
+      "label": "Working languages",
+      "description": "Comma-separated languages you can work in",
+      "type": "string_set",
+      "mode": "set_overlap",
+      "overlap": "want_coverage",
+      "max_items": 5,
+      "weight": 0.4,
+      "max_length": 120
+    }
+  ],
+
+  "thresholds": {
+    "auto_notify": 0.88,
+    "possible_match": 0.58,
+    "prior_match_probability": 0.15
+  },
+
+  "validation": {
+    "name_min_length": 3,
+    "name_max_length": 120,
+    "max_price": 250000.0,
+    "max_quantity": 1,
+    "notes_max_length": 280,
+    "prohibited_terms": [
+      "password",
+      "login details",
+      "cvv",
+      "gift card code",
+      "guaranteed returns",
+      "investment opportunity",
+      "crypto signals",
+      "write my exam",
+      "take my exam",
+      "essay writing service"
+    ]
+  },
+
+  "safety": {
+    "discourage_real_money": false,
+    "scam_warning": "This bot only introduces people -- it never holds funds and offers no escrow. Agree scope and milestones in writing before starting, never share account credentials to 'get access', and treat overpayment-then-refund requests, cheque advances and pressure to work outside an invoicing platform as classic freelance scams."
+  }
+}
